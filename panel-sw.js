@@ -1,0 +1,5 @@
+/* Yalnız bildirim için: yeni istek gelince görevlinin telefonunda gösterir */
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+const goster=(b,o)=>self.registration.showNotification(b,{icon:'gorsel/simge-192.png',badge:'gorsel/simge-192.png',lang:'tr',requireInteraction:true,...o});
+self.addEventListener('push',e=>e.waitUntil((async()=>{try{const a=await(await(await caches.open('ola-oda-ayar')).match('cs')).json(),y=await(await fetch(a.sunucu,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({eylem:'bildirim',cs:a.cs})})).json();if(!y.liste||!y.liste.length)throw 0;for(const x of y.liste)await goster((x.tur==='sikayet'?'Şikâyet, ':x.tur==='oneri'?'Öneri, ':'')+x.yer,{tag:x.id,body:x.ozet})}catch{await goster('Yeni istek var',{tag:'genel',body:'Bakmak için dokunun.'})}})()));
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))if(/panel\.html/.test(c.url))return c.focus();return self.clients.openWindow('panel.html')})())});
