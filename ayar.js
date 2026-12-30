@@ -9,7 +9,7 @@ window.AYAR={
   ornek:true,            /* otel onaylayınca false: "Örnek" yazıları kalkar */
   adres:'https://efe0113.github.io/ola-hotel-oda/',  /* karttaki karekod buraya gider */
 
-  sunucu:'',             /* istekler panele düşsün: Google betiğinin /exec adresi. Boşsa yalnız bu tarayıcıda deneme */
+  sunucu:'https://script.google.com/macros/s/AKfycbwDktIf2Fpk6nxf9m6goRpwkrUt_62zV7Ljm4nqBa7ia3Ydaz_JGmtoEjYlsiVDvxRsmw/exec',             /* istekler panele düşsün: Google betiğinin /exec adresi. Boşsa yalnız bu tarayıcıda deneme */
   odalar:[],             /* ['101','102'] gibi. Boşsa her numara kabul edilir */
   whatsapp:'',           /* yedek yol: panele ulaşılamazsa misafir buradan yazar. 905xxxxxxxxx */
   yorum:'https://search.google.com/local/writereview?placeid=ChIJ3XOW17GbwxQRn7cAaOidxhs',              /* Google yorum bağlantısı. Düğme HERKESE görünür, memnun olmayana saklanmaz (Google kuralı) */
